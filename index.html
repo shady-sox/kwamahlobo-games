@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KwaMahlobo Games — Official Live Hub</title>
   <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -12,6 +15,9 @@
         extend: {
           colors: {
             mahlobo: { navy: '#14113D', indigo: '#2E2268', red: '#C42426', gold: '#F5A623', surface: '#F8F9FB' }
+          },
+          fontFamily: {
+            display: ['Oswald', 'ui-sans-serif', 'system-ui', 'sans-serif']
           }
         }
       }
@@ -73,6 +79,23 @@
       100% { transform: translateX(-50%); }
     }
 
+    /* Auto-sliding carousels that also allow manual swipe/scroll */
+    .auto-carousel {
+      display: flex;
+      gap: 1rem;
+      overflow-x: auto;
+      scroll-behavior: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      cursor: grab;
+    }
+    .auto-carousel::-webkit-scrollbar {
+      display: none;
+    }
+    .auto-carousel:active {
+      cursor: grabbing;
+    }
+
     /* Sponsors marquee */
     .marquee-wrap {
       overflow: hidden;
@@ -93,7 +116,7 @@
 
     /* Clean text readability over clear video with no blue overlay */
     .hero-text-shadow {
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75), 0 1px 4px rgba(0, 0, 0, 0.9);
+      text-shadow: 0 3px 18px rgba(0, 0, 0, 0.7), 0 1px 4px rgba(0, 0, 0, 0.85);
     }
   </style>
 </head>
@@ -141,22 +164,25 @@
     </div>
   </header>
 
-  <!-- Full-Width Edge-to-Edge Video Hero (No Border, No Blue Filter) -->
-  <section class="relative w-full overflow-hidden min-h-[280px] sm:min-h-[420px] flex items-center justify-center bg-black">
+  <!-- Full-Width Edge-to-Edge Video Hero (Clear Video, No Blue Filter, Larger Display Font) -->
+  <section class="relative w-full overflow-hidden min-h-[300px] sm:min-h-[460px] flex items-center justify-center bg-black">
     <video autoplay muted loop playsinline poster="assets/hero-poster.jpg" class="absolute inset-0 w-full h-full object-cover">
       <source src="assets/hero.mp4" type="video/mp4" />
     </video>
-    <div class="relative z-10 text-center text-white px-5 py-10 sm:px-6 sm:py-14 max-w-2xl mx-auto space-y-3 sm:space-y-4">
-      <h1 class="hero-text-shadow text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight leading-[1.12]">
-        KwaMahlobo Games<br />The Heart of Kasi Football
+    <div class="relative z-10 text-center text-white px-5 py-12 sm:px-6 sm:py-16 max-w-3xl mx-auto space-y-3 sm:space-y-4">
+      <h1 class="hero-text-shadow font-display text-4xl sm:text-6xl md:text-7xl font-bold uppercase tracking-wide leading-[1.05]">
+        KwaMahlobo Games
       </h1>
-      <p class="hero-text-shadow text-xs sm:text-base text-white max-w-xl mx-auto leading-relaxed">
+      <p class="hero-text-shadow text-sm sm:text-xl font-semibold text-white/95">
+        The Heart of Kasi Football
+      </p>
+      <p class="hero-text-shadow text-xs sm:text-base text-white/90 max-w-xl mx-auto leading-relaxed">
         Live fixtures, real-time scores, and group standings for Meadowlands Zone 10’s annual December festive tournament.
       </p>
     </div>
   </section>
 
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-12 sm:pb-16 space-y-10 sm:space-y-14">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-12 sm:pb-16 space-y-12 sm:space-y-16">
 
     <!-- About + Photo -->
     <section class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8 items-center">
@@ -174,19 +200,10 @@
       </div>
     </section>
 
-    <!-- History & Sponsors Story (Video Left on Desktop, Text First on Mobile) -->
+    <!-- History & Sponsors Story (Image Left on Desktop, Text First on Mobile) -->
     <section class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8 items-center">
       <div class="overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 aspect-[16/10] sm:aspect-[4/3] order-2 md:order-1">
-        <video
-          autoplay
-          muted
-          loop
-          playsinline
-          preload="metadata"
-          class="w-full h-full object-cover"
-        >
-          <source src="assets/history.mp4" type="video/mp4" />
-        </video>
+        <img src="assets/history.jpeg" alt="KwaMahlobo Games history" class="w-full h-full object-cover" onerror="this.style.display='none';" />
       </div>
       <div class="space-y-3 sm:space-y-4 order-1 md:order-2">
         <p class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-mahlobo-navy">Our Story &amp; Partners</p>
@@ -199,6 +216,66 @@
         <p class="text-sm text-slate-600 leading-relaxed">
           Today, that legacy is kept alive by the community and loyal tournament sponsors including MTN, Hollywoodbets, and Score Energy Drink. By bringing fixtures, live scores, and group tables online, we’re making the games easier to follow for fans and giving our partners the digital presence the tournament deserves.
         </p>
+      </div>
+    </section>
+
+    <!-- Pro Players Who Played at KwaMahlobo (Auto + Swipeable Carousel) -->
+    <section class="max-w-5xl mx-auto space-y-4 sm:space-y-5">
+      <div class="space-y-1">
+        <p class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-mahlobo-navy">From KwaMahlobo To Pro</p>
+        <p class="text-xs sm:text-sm text-slate-600">Talent forged on the dust of Zone 10 that went on to shine on professional stages.</p>
+      </div>
+      <div class="auto-carousel py-1" data-auto-slide="true" data-speed="0.6">
+        <div class="shrink-0 w-56 sm:w-64 rounded-2xl border border-slate-200 bg-white overflow-hidden">
+          <div class="aspect-[4/5] bg-slate-100 overflow-hidden">
+            <img src="assets/pro-1.jpeg" alt="Pro Player 1" class="w-full h-full object-cover" onerror="this.style.display='none';" />
+          </div>
+        </div>
+        <div class="shrink-0 w-56 sm:w-64 rounded-2xl border border-slate-200 bg-white overflow-hidden">
+          <div class="aspect-[4/5] bg-slate-100 overflow-hidden">
+            <img src="assets/pro-2.jpeg" alt="Pro Player 2" class="w-full h-full object-cover" onerror="this.style.display='none';" />
+          </div>
+        </div>
+        <div class="shrink-0 w-56 sm:w-64 rounded-2xl border border-slate-200 bg-white overflow-hidden">
+          <div class="aspect-[4/5] bg-slate-100 overflow-hidden">
+            <img src="assets/pro-3.jpeg" alt="Pro Player 3" class="w-full h-full object-cover" onerror="this.style.display='none';" />
+          </div>
+        </div>
+        <div class="shrink-0 w-56 sm:w-64 rounded-2xl border border-slate-200 bg-white overflow-hidden">
+          <div class="aspect-[4/5] bg-slate-100 overflow-hidden">
+            <img src="assets/pro-4.jpeg" alt="Pro Player 4" class="w-full h-full object-cover" onerror="this.style.display='none';" />
+          </div>
+        </div>
+        <div class="shrink-0 w-56 sm:w-64 rounded-2xl border border-slate-200 bg-white overflow-hidden">
+          <div class="aspect-[4/5] bg-slate-100 overflow-hidden">
+            <img src="assets/pro-5.jpeg" alt="Pro Player 5" class="w-full h-full object-cover" onerror="this.style.display='none';" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Community Youth Carousel (Auto + Swipeable) -->
+    <section class="max-w-5xl mx-auto space-y-4 sm:space-y-5">
+      <div class="space-y-1">
+        <p class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-mahlobo-navy">Community Impact</p>
+        <p class="text-xs sm:text-sm text-slate-600">Every December, football gives our young players purpose, discipline, and a safe place to belong.</p>
+      </div>
+      <div class="auto-carousel py-1" data-auto-slide="true" data-speed="0.8">
+        <div class="shrink-0 w-64 sm:w-80 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 aspect-[16/10]">
+          <img src="assets/youth-1.jpeg" alt="Youth football at KwaMahlobo" class="w-full h-full object-cover" onerror="this.style.display='none';" />
+        </div>
+        <div class="shrink-0 w-64 sm:w-80 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 aspect-[16/10]">
+          <img src="assets/youth-2.jpeg" alt="Young players training" class="w-full h-full object-cover" onerror="this.style.display='none';" />
+        </div>
+        <div class="shrink-0 w-64 sm:w-80 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 aspect-[16/10]">
+          <img src="assets/youth-3.jpeg" alt="Community cheering on youth" class="w-full h-full object-cover" onerror="this.style.display='none';" />
+        </div>
+        <div class="shrink-0 w-64 sm:w-80 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 aspect-[16/10]">
+          <img src="assets/youth-4.jpeg" alt="Matchday teamwork" class="w-full h-full object-cover" onerror="this.style.display='none';" />
+        </div>
+        <div class="shrink-0 w-64 sm:w-80 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 aspect-[16/10]">
+          <img src="assets/youth-5.jpeg" alt="Rising stars of Zone 10" class="w-full h-full object-cover" onerror="this.style.display='none';" />
+        </div>
       </div>
     </section>
 
@@ -286,6 +363,31 @@
     </div>
   </footer>
 
+  <script>
+    // Auto-slide carousels smoothly while still letting users swipe/scroll manually
+    document.querySelectorAll('[data-auto-slide="true"]').forEach((carousel) => {
+      const speed = parseFloat(carousel.dataset.speed) || 0.6;
+      const originalHTML = carousel.innerHTML;
+      carousel.innerHTML = originalHTML + originalHTML;
+
+      let paused = false;
+      carousel.addEventListener('mouseenter', () => { paused = true; });
+      carousel.addEventListener('mouseleave', () => { paused = false; });
+      carousel.addEventListener('touchstart', () => { paused = true; }, { passive: true });
+      carousel.addEventListener('touchend', () => { setTimeout(() => { paused = false; }, 1200); }, { passive: true });
+
+      function step() {
+        if (!paused) {
+          carousel.scrollLeft += speed;
+          if (carousel.scrollLeft >= carousel.scrollWidth / 2) {
+            carousel.scrollLeft = 0;
+          }
+        }
+        requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  </script>
   <script src="app.js"></script>
 </body>
 </html>
