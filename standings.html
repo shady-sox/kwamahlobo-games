@@ -3,46 +3,137 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Groups &amp; Standings — KwaMahlobo Games</title>
+  <title>Standings — KwaMahlobo Games</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = { theme: { extend: { colors: { mahlobo: { navy: '#14113D', indigo: '#2E2268', red: '#C42426', gold: '#F5A623' } } } } }
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            mahlobo: { navy: '#14113D', indigo: '#2E2268', red: '#C42426', gold: '#F5A623', surface: '#F8F9FB' }
+          },
+          fontFamily: {
+            display: ['Oswald', 'ui-sans-serif', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
   </script>
-</head>
-<body class="min-h-screen bg-slate-50/40 text-mahlobo-navy antialiased flex flex-col">
+  <style>
+    body {
+      background: #FFFFFF;
+      color: #14113D;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow-x: hidden;
+    }
 
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-100">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
-      <a href="index.html" class="flex items-center gap-3 shrink-0">
-        <img src="assets/logo.png" alt="KwaMahlobo Games" class="w-11 h-11 rounded-xl object-contain bg-white" />
-        <div class="leading-tight hidden sm:block">
-          <p class="text-sm font-extrabold tracking-tight text-mahlobo-navy">KWAMAHLOBO</p>
-          <p class="text-[11px] font-semibold text-slate-500">ZONE 10 GAMES</p>
-        </div>
-      </a>
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
-        <a href="index.html" class="hover:text-mahlobo-navy transition">Home</a>
-        <a href="fixtures.html" class="hover:text-mahlobo-navy transition">Fixtures</a>
-        <a href="results.html" class="hover:text-mahlobo-navy transition">Results</a>
-        <a href="standings.html" class="px-4 py-1.5 rounded-full border border-slate-200 text-mahlobo-navy font-semibold bg-white shadow-sm">Standings</a>
-      </nav>
-      <a href="admin.html" class="px-5 py-2.5 rounded-full bg-mahlobo-navy text-white text-xs font-bold hover:bg-mahlobo-indigo transition shrink-0">Officials</a>
+    .glass-nav-btn {
+      background: rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow:
+        0 4px 14px rgba(20, 17, 61, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      color: #14113D;
+      transition: all 0.2s ease;
+    }
+    .glass-nav-btn:hover { background: rgba(255, 255, 255, 0.6); }
+    .glass-nav-btn.active {
+      background: #14113D;
+      border: 1px solid #14113D;
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+    .glass-nav-btn.active:hover {
+      background: #2E2268;
+      border-color: #2E2268;
+    }
+
+    .ticker-wrap { overflow: hidden; white-space: nowrap; width: 100%; }
+    .ticker-track { display: inline-flex; width: max-content; animation: news-ticker 22s linear infinite; }
+    .ticker-wrap:hover .ticker-track { animation-play-state: paused; }
+    @keyframes news-ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
+  </style>
+</head>
+<body class="min-h-screen antialiased flex flex-col">
+
+  <!-- Top Breaking-News Announcement Ticker Strip -->
+  <div id="announcementTicker" class="bg-mahlobo-navy text-white text-[11px] sm:text-xs font-medium py-2 border-b border-slate-800">
+    <div class="ticker-wrap">
+      <div id="announcementTrack" class="ticker-track">
+        <span id="announcementText" class="px-8">
+          Welcome to KwaMahlobo Zone 10 Games — check here for live kickoff updates, postponed matches, and tournament notices.
+        </span>
+        <span class="px-8" aria-hidden="true">
+          Welcome to KwaMahlobo Zone 10 Games — check here for live kickoff updates, postponed matches, and tournament notices.
+        </span>
+      </div>
     </div>
-    <div class="md:hidden flex items-center justify-center gap-5 py-2.5 border-t border-slate-100 text-xs font-semibold text-slate-600">
-      <a href="index.html">Home</a>
-      <a href="fixtures.html">Fixtures</a>
-      <a href="results.html">Results</a>
-      <a href="standings.html" class="text-mahlobo-navy font-bold">Standings</a>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-white/80 backdrop-blur-xl border-b border-slate-200/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-18 sm:h-22 flex items-center justify-between gap-4 sm:gap-6 py-2">
+      <a href="index.html" class="flex items-center gap-3 flex-1 min-w-0 pr-2">
+        <img src="assets/logo.png" alt="KwaMahlobo Games" class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl object-contain bg-white shrink-0" />
+        <p class="font-display text-xl sm:text-3xl md:text-4xl font-bold uppercase tracking-wide text-mahlobo-navy truncate leading-none">
+          KwaMahlobo Games
+        </p>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-3 text-base font-medium shrink-0">
+        <a href="index.html" class="glass-nav-btn px-5 py-2.5 rounded-full">Home</a>
+        <a href="fixtures.html" class="glass-nav-btn px-5 py-2.5 rounded-full">Fixtures</a>
+        <a href="results.html" class="glass-nav-btn px-5 py-2.5 rounded-full">Results</a>
+        <a href="standings.html" class="glass-nav-btn active px-5 py-2.5 rounded-full">Standings</a>
+      </nav>
+    </div>
+
+    <div class="md:hidden flex items-center justify-center gap-2 py-2.5 border-t border-slate-200/60 text-sm font-medium px-2">
+      <a href="index.html" class="glass-nav-btn px-4 py-2 rounded-full">Home</a>
+      <a href="fixtures.html" class="glass-nav-btn px-4 py-2 rounded-full">Fixtures</a>
+      <a href="results.html" class="glass-nav-btn px-4 py-2 rounded-full">Results</a>
+      <a href="standings.html" class="glass-nav-btn active px-4 py-2 rounded-full">Standings</a>
     </div>
   </header>
 
-  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-10 space-y-8">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-6">
     <div>
-      <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">Group Stage · 4 Teams Per Group</p>
-      <h1 class="text-3xl font-bold tracking-tight text-mahlobo-navy mt-0.5">Group Standings</h1>
+      <p class="text-xs font-semibold uppercase tracking-[0.14em] text-mahlobo-navy">Tournament Groups</p>
+      <h1 class="font-display text-3xl sm:text-4xl font-bold uppercase tracking-wide text-mahlobo-navy mt-1">Standings</h1>
     </div>
-    <div id="groupsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+
+    <div id="standingsGroups" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 text-sm text-slate-600">
+        Group tables will load here.
+      </div>
+    </div>
   </main>
+
+  <footer class="bg-mahlobo-navy text-slate-300 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 flex items-center gap-4">
+      <img src="assets/logo.png" alt="KwaMahlobo Games" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl object-contain bg-white p-1 shrink-0" />
+      <div class="text-xs space-y-1">
+        <p class="text-sm font-bold text-white">KwaMahlobo Games</p>
+        <p>Mahlobo Grounds, Meadowlands Zone 10, Soweto.</p>
+        <p class="pt-0.5">
+          <a id="footerEmail" href="mailto:info@kwamahlobogames.co.za" class="hover:text-white transition">info@kwamahlobogames.co.za</a>
+        </p>
+        <p>
+          <a id="footerPhone" href="tel:+27110000000" class="hover:text-white transition tabular-nums">+27 11 000 0000</a>
+        </p>
+      </div>
+    </div>
+  </footer>
 
   <script src="app.js"></script>
 </body>
