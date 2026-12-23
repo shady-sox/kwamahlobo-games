@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fixtures — KwaMahlobo Games</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { mahlobo: { navy: '#14113D', indigo: '#2E2268', red: '#C42426', gold: '#F5A623' } } } } }
+  </script>
+</head>
+<body class="min-h-screen bg-slate-50/40 text-mahlobo-navy antialiased flex flex-col">
+
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3 shrink-0">
+        <img src="assets/logo.png" alt="KwaMahlobo Games" class="w-11 h-11 rounded-xl object-contain bg-white" />
+        <div class="leading-tight hidden sm:block">
+          <p class="text-sm font-extrabold tracking-tight text-mahlobo-navy">KWAMAHLOBO</p>
+          <p class="text-[11px] font-semibold text-slate-500">ZONE 10 GAMES</p>
+        </div>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="index.html" class="hover:text-mahlobo-navy transition">Home</a>
+        <a href="fixtures.html" class="px-4 py-1.5 rounded-full border border-slate-200 text-mahlobo-navy font-semibold bg-white shadow-sm">Fixtures</a>
+        <a href="results.html" class="hover:text-mahlobo-navy transition">Results</a>
+        <a href="standings.html" class="hover:text-mahlobo-navy transition">Standings</a>
+      </nav>
+      <a href="admin.html" class="px-5 py-2.5 rounded-full bg-mahlobo-navy text-white text-xs font-bold hover:bg-mahlobo-indigo transition shrink-0">Officials</a>
+    </div>
+    <div class="md:hidden flex items-center justify-center gap-5 py-2.5 border-t border-slate-100 text-xs font-semibold text-slate-600">
+      <a href="index.html">Home</a>
+      <a href="fixtures.html" class="text-mahlobo-navy font-bold">Fixtures</a>
+      <a href="results.html">Results</a>
+      <a href="standings.html">Standings</a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-10 space-y-6">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div>
+        <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">Upcoming Schedule</p>
+        <h1 class="text-3xl font-bold tracking-tight text-mahlobo-navy mt-0.5">Fixtures</h1>
+      </div>
+      <input id="searchInput" type="search" placeholder="Search team..." class="w-full sm:w-64 bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-mahlobo-navy" />
+    </div>
+    <div id="fixturesList" class="bg-white border border-slate-200 rounded-2xl divide-y divide-slate-200/80"></div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

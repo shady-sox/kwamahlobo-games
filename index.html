@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KwaMahlobo Games — Official Live Hub</title>
+  <link rel="manifest" href="manifest.json" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            mahlobo: { navy: '#14113D', indigo: '#2E2268', red: '#C42426', gold: '#F5A623', surface: '#F8F9FB' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background: #FFFFFF;
+      color: #14113D;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow:
+        0 8px 24px rgba(20, 17, 61, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    .glass-card:hover {
+      background: rgba(255, 255, 255, 0.78);
+      box-shadow:
+        0 12px 28px rgba(20, 17, 61, 0.09),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+    .marquee-wrap {
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+      mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: sponsor-marquee 26s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+    @keyframes sponsor-marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+  </style>
+</head>
+<body class="min-h-screen antialiased flex flex-col">
+
+  <!-- Header (Mobile-First) -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2.5 shrink-0">
+        <img src="assets/logo.png" alt="KwaMahlobo Games" class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl object-contain bg-white" />
+        <div class="leading-tight">
+          <p class="text-xs sm:text-sm font-extrabold tracking-tight text-mahlobo-navy">KWAMAHLOBO</p>
+          <p class="text-[10px] sm:text-[11px] font-semibold text-slate-500">ZONE 10 GAMES</p>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="index.html" class="px-4 py-1.5 rounded-full border border-slate-200 text-mahlobo-navy font-semibold bg-white shadow-sm">Home</a>
+        <a href="fixtures.html" class="hover:text-mahlobo-navy transition">Fixtures</a>
+        <a href="results.html" class="hover:text-mahlobo-navy transition">Results</a>
+        <a href="standings.html" class="hover:text-mahlobo-navy transition">Standings</a>
+      </nav>
+    </div>
+    <!-- Mobile Nav -->
+    <div class="md:hidden flex items-center justify-around py-2.5 border-t border-slate-100 text-xs font-semibold text-slate-600 px-2">
+      <a href="index.html" class="text-mahlobo-navy font-bold px-2.5 py-1 rounded-full bg-slate-100">Home</a>
+      <a href="fixtures.html" class="px-2.5 py-1">Fixtures</a>
+      <a href="results.html" class="px-2.5 py-1">Results</a>
+      <a href="standings.html" class="px-2.5 py-1">Standings</a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-3 sm:pt-4 pb-12 sm:pb-16 space-y-10 sm:space-y-14">
+
+    <!-- Compact Video Hero (Sized for Mobile) -->
+    <section class="relative overflow-hidden rounded-3xl sm:rounded-[2rem] min-h-[260px] sm:min-h-[380px] flex items-center justify-center bg-mahlobo-navy shadow-lg">
+      <video autoplay muted loop playsinline poster="assets/hero-poster.jpg" class="absolute inset-0 w-full h-full object-cover">
+        <source src="assets/hero.mp4" type="video/mp4" />
+      </video>
+      <div class="absolute inset-0 bg-gradient-to-b from-mahlobo-navy/60 via-mahlobo-navy/55 to-mahlobo-navy/80"></div>
+      <div class="relative z-10 text-center text-white px-5 py-8 sm:px-6 sm:py-12 max-w-2xl mx-auto space-y-3 sm:space-y-4">
+        <h1 class="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight leading-[1.12]">
+          KwaMahlobo Games<br />The Heart of Kasi Football
+        </h1>
+        <p class="text-xs sm:text-base text-slate-100/95 max-w-xl mx-auto leading-relaxed">
+          Live fixtures, real-time scores, and group standings for Meadowlands Zone 10’s annual December festive tournament.
+        </p>
+      </div>
+    </section>
+
+    <!-- Tournament Announcement (Admin-updatable via Supabase later) -->
+    <section id="announcementSection" class="max-w-4xl mx-auto">
+      <div class="glass-card rounded-2xl p-5 sm:p-6 border border-slate-200/80 space-y-2">
+        <div class="flex items-start justify-between gap-3">
+          <h2 id="announcementTitle" class="text-base sm:text-lg font-bold text-mahlobo-navy">
+            Matchday updates &amp; tournament notices will be posted here.
+          </h2>
+          <span id="announcementDate" class="text-[11px] font-medium text-slate-500 shrink-0 pt-0.5">Updated today</span>
+        </div>
+        <p id="announcementBody" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          Check this space for postponed matches, kickoff time changes, weather updates, and important dates from the KwaMahlobo Zone 10 organising committee.
+        </p>
+      </div>
+    </section>
+
+    <!-- About + Photo -->
+    <section class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8 items-center">
+      <div class="space-y-3 sm:space-y-4">
+        <p class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-mahlobo-red">About The Tournament</p>
+        <h2 class="text-xl sm:text-3xl font-bold tracking-tight text-mahlobo-navy leading-tight">
+          More than football — it’s Meadowlands every December.
+        </h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          KwaMahlobo Games brings together top local squads, supporters, and families at Mahlobo Grounds in Zone 10. This live hub keeps everyone updated on kickoff times, live scores, and group tables so you never miss a match.
+        </p>
+      </div>
+      <div class="overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 aspect-[16/10] sm:aspect-[4/3]">
+        <img src="assets/about.jpeg" alt="KwaMahlobo Grounds atmosphere" class="w-full h-full object-cover" onerror="this.style.display='none';" />
+      </div>
+    </section>
+
+    <!-- History & Sponsors Story (Video Left on Desktop, Text First on Mobile) -->
+    <section class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8 items-center">
+      <div class="overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 aspect-[16/10] sm:aspect-[4/3] order-2 md:order-1">
+        <video
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          class="w-full h-full object-cover"
+        >
+          <source src="assets/history.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <div class="space-y-3 sm:space-y-4 order-1 md:order-2">
+        <p class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-mahlobo-navy">Our Story &amp; Partners</p>
+        <h2 class="text-xl sm:text-3xl font-bold tracking-tight text-mahlobo-navy leading-tight">
+          Built on Soweto tradition, backed by partners who believe in the game.
+        </h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Over the years, the KwaMahlobo Festive Games in Meadowlands Zone 10 grew into one of Soweto’s most talked-about December knockout tournaments—once drawing international attention through partnerships with global brands like La Liga and packing the touchlines from morning till sunset.
+        </p>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Today, that legacy is kept alive by the community and loyal tournament sponsors including MTN, Hollywoodbets, and Score Energy Drink. By bringing fixtures, live scores, and group tables online, we’re making the games easier to follow for fans and giving our partners the digital presence the tournament deserves.
+        </p>
+      </div>
+    </section>
+
+    <!-- Matchday Gallery -->
+    <section class="max-w-5xl mx-auto space-y-4 sm:space-y-5">
+      <div>
+        <p class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">Gallery</p>
+        <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-mahlobo-navy mt-0.5">Matchday Moments</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4">
+        <div class="overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 aspect-[16/10] sm:aspect-[4/3]">
+          <img src="assets/moment-1.jpeg" alt="Matchday crowd" class="w-full h-full object-cover hover:scale-105 transition duration-500" onerror="this.style.display='none';" />
+        </div>
+        <div class="overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 aspect-[16/10] sm:aspect-[4/3]">
+          <img src="assets/moment-2.jpeg" alt="Players on the pitch" class="w-full h-full object-cover hover:scale-105 transition duration-500" onerror="this.style.display='none';" />
+        </div>
+        <div class="overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 aspect-[16/10] sm:aspect-[4/3]">
+          <img src="assets/moment-3.jpeg" alt="KwaMahlobo festive vibes" class="w-full h-full object-cover hover:scale-105 transition duration-500" onerror="this.style.display='none';" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Frosted Glass Quick Navigation Cards -->
+    <section class="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+      <a href="fixtures.html" class="glass-card rounded-2xl p-4 sm:p-5 transition space-y-1 active:scale-[0.99]">
+        <p class="text-sm font-bold text-mahlobo-navy">Fixtures</p>
+        <p class="text-xs text-slate-600">Check upcoming kickoff times before you leave home.</p>
+      </a>
+      <a href="results.html" class="glass-card rounded-2xl p-4 sm:p-5 transition space-y-1 active:scale-[0.99]">
+        <p class="text-sm font-bold text-mahlobo-navy">Results</p>
+        <p class="text-xs text-slate-600">See full-time scores from completed matches.</p>
+      </a>
+      <a href="standings.html" class="glass-card rounded-2xl p-4 sm:p-5 transition space-y-1 active:scale-[0.99]">
+        <p class="text-sm font-bold text-mahlobo-navy">Group Standings</p>
+        <p class="text-xs text-slate-600">Follow Groups A–E and see who is topping each table.</p>
+      </a>
+    </section>
+
+    <!-- Sponsors Marquee -->
+    <section class="max-w-5xl mx-auto pt-2 sm:pt-4 space-y-4 sm:space-y-6">
+      <div class="text-left space-y-1 px-1 sm:px-2">
+        <p class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">Partners Who Trust The Games</p>
+        <h2 class="text-xl sm:text-3xl font-bold tracking-tight text-mahlobo-navy">Our Sponsors</h2>
+      </div>
+      <div class="marquee-wrap py-2" aria-label="Tournament sponsors">
+        <div class="marquee-track items-center">
+          <div class="flex items-center gap-10 sm:gap-14 pr-10 sm:pr-14">
+            <a href="https://www.mtn.co.za" target="_blank" rel="noopener" class="flex items-center justify-center h-10 sm:h-12 min-w-[100px] sm:min-w-[130px] grayscale hover:grayscale-0 opacity-85 hover:opacity-100 transition">
+              <img src="assets/mtn.png" alt="MTN" class="max-h-8 sm:max-h-10 w-auto object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+              <span style="display:none" class="text-base sm:text-lg font-black tracking-tight text-mahlobo-navy">MTN</span>
+            </a>
+            <a href="https://www.hollywoodbets.net" target="_blank" rel="noopener" class="flex items-center justify-center h-10 sm:h-12 min-w-[130px] sm:min-w-[160px] opacity-90 hover:opacity-100 transition">
+              <img src="assets/hollywoodbets.png" alt="Hollywoodbets" class="max-h-8 sm:max-h-10 w-auto object-contain brightness-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+              <span style="display:none" class="text-sm sm:text-base font-extrabold tracking-tight text-black">Hollywoodbets</span>
+            </a>
+            <a href="#" class="flex items-center justify-center h-10 sm:h-12 min-w-[100px] sm:min-w-[130px] grayscale hover:grayscale-0 opacity-85 hover:opacity-100 transition">
+              <img src="assets/score.png" alt="Score Energy Drink" class="max-h-8 sm:max-h-10 w-auto object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+              <span style="display:none" class="text-base sm:text-lg font-black tracking-wider text-mahlobo-red">SCORE</span>
+            </a>
+            <div class="flex items-center justify-center h-10 sm:h-12 min-w-[120px] sm:min-w-[150px] opacity-80">
+              <span class="text-xs sm:text-sm font-bold text-black">Zone 10 Desk</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-10 sm:gap-14 pr-10 sm:pr-14" aria-hidden="true">
+            <div class="flex items-center justify-center h-10 sm:h-12 min-w-[100px] sm:min-w-[130px] grayscale opacity-85">
+              <img src="assets/mtn.png" alt="" class="max-h-8 sm:max-h-10 w-auto object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+              <span style="display:none" class="text-base sm:text-lg font-black tracking-tight text-mahlobo-navy">MTN</span>
+            </div>
+            <div class="flex items-center justify-center h-10 sm:h-12 min-w-[130px] sm:min-w-[160px] opacity-90">
+              <img src="assets/hollywoodbets.png" alt="" class="max-h-8 sm:max-h-10 w-auto object-contain brightness-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+              <span style="display:none" class="text-sm sm:text-base font-extrabold tracking-tight text-black">Hollywoodbets</span>
+            </div>
+            <div class="flex items-center justify-center h-10 sm:h-12 min-w-[100px] sm:min-w-[130px] grayscale opacity-85">
+              <img src="assets/score.png" alt="" class="max-h-8 sm:max-h-10 w-auto object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+              <span style="display:none" class="text-base sm:text-lg font-black tracking-wider text-mahlobo-red">SCORE</span>
+            </div>
+            <div class="flex items-center justify-center h-10 sm:h-12 min-w-[120px] sm:min-w-[150px] opacity-80">
+              <span class="text-xs sm:text-sm font-bold text-black">Zone 10 Desk</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-mahlobo-navy text-slate-300 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 text-xs">
+      <div class="space-y-1.5">
+        <p class="text-sm font-bold text-white">KwaMahlobo Games</p>
+        <p>Mahlobo Grounds, Meadowlands Zone 10, Soweto.</p>
+        <p class="pt-1">
+          <a id="footerEmail" href="mailto:info@kwamahlobogames.co.za" class="hover:text-white transition">
+            info@kwamahlobogames.co.za
+          </a>
+        </p>
+        <p>
+          <a id="footerPhone" href="tel:+27110000000" class="hover:text-white transition tabular-nums">
+            +27 11 000 0000
+          </a>
+        </p>
+      </div>
+      <div class="space-y-1.5">
+        <p class="font-semibold text-white uppercase tracking-wider text-[11px]">Tournament</p>
+        <ul class="space-y-1.5">
+          <li><a href="fixtures.html" class="hover:text-white transition">Fixtures</a></li>
+          <li><a href="results.html" class="hover:text-white transition">Results</a></li>
+          <li><a href="standings.html" class="hover:text-white transition">Groups / Standings</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
