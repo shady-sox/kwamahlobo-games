@@ -5,8 +5,7 @@
   const SUPABASE_URL = ""; // Add after provisioning Supabase
   const SUPABASE_PUBLISHABLE_KEY = ""; // Add after provisioning Supabase
 
-  const DEMO_ANNOUNCEMENT =
-    "LIVE: KwaMahlobo Zone 10 Festive Games — Group stage matches and Quarter-Finals coming up. Gates open at 08:00!";
+  const DEMO_ANNOUNCEMENT = "Welcome to KwaMahlobo Games 2026/2027 season";
 
   const GROUPS = ["Group A", "Group B", "Group C", "Group D", "Group E"];
 
