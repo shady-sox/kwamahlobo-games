@@ -25,7 +25,7 @@
       overflow-x: hidden;
     }
 
-    /* Literal iPhone-style transparent frosted glass nav buttons */
+    /* Frosted glass unselected nav buttons */
     .glass-nav-btn {
       background: rgba(255, 255, 255, 0.35);
       backdrop-filter: blur(20px) saturate(180%);
@@ -40,12 +40,20 @@
     .glass-nav-btn:hover {
       background: rgba(255, 255, 255, 0.6);
     }
+
+    /* Active nav button: solid dark blue matching top announcement bar */
     .glass-nav-btn.active {
-      background: rgba(255, 255, 255, 0.5);
-      border: 1.5px solid #2563EB;
+      background: #14113D;
+      border: 1px solid #14113D;
       box-shadow: none;
-      color: #14113D;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      color: #FFFFFF;
       font-weight: 700;
+    }
+    .glass-nav-btn.active:hover {
+      background: #2E2268;
+      border-color: #2E2268;
     }
 
     /* Top breaking-news announcement ticker */
@@ -153,7 +161,7 @@
     <!-- About + Photo -->
     <section class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8 items-center">
       <div class="space-y-3 sm:space-y-4">
-        <p class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-mahlobo-red">About The Tournament</p>
+        <p class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-mahlobo-navy">About The Tournament</p>
         <h2 class="text-xl sm:text-3xl font-bold tracking-tight text-mahlobo-navy leading-tight">
           More than football — it’s Meadowlands every December.
         </h2>
