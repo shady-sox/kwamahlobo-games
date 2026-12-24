@@ -25,12 +25,35 @@
   </script>
   <style>
     body {
-      background: #FFFFFF;
-      color: #14113D;
+      background:
+        radial-gradient(circle at 88% 12%, rgba(245, 166, 35, 0.16), transparent 42%),
+        radial-gradient(circle at 12% 88%, rgba(46, 34, 104, 0.45), transparent 50%),
+        linear-gradient(165deg, #1B174D 0%, #14113D 58%, #0C0A26 100%);
+      background-attachment: fixed;
+      color: #FFFFFF;
       font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       overflow-x: hidden;
     }
 
+    /* Fixed diagonal pitch lines + concentric circle geometry overlay across the whole main area */
+    .pitch-bg-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        repeating-linear-gradient(
+          -34deg,
+          rgba(255, 255, 255, 0.032) 0px,
+          rgba(255, 255, 255, 0.032) 1.5px,
+          transparent 1.5px,
+          transparent 16px
+        ),
+        radial-gradient(circle at 76% 52%, rgba(255, 255, 255, 0.045) 0 180px, transparent 181px),
+        radial-gradient(circle at 76% 52%, transparent 0 240px, rgba(245, 166, 35, 0.085) 240px 242px, transparent 242px);
+    }
+
+    /* Light-mode frosted pills for the white sticky header */
     .glass-nav-btn {
       background: rgba(255, 255, 255, 0.35);
       backdrop-filter: blur(20px) saturate(180%);
@@ -66,8 +89,11 @@
 </head>
 <body class="min-h-screen antialiased flex flex-col">
 
+  <!-- Full-page pitch lines & circle background overlay -->
+  <div class="pitch-bg-overlay" aria-hidden="true"></div>
+
   <!-- Top Breaking-News Announcement Ticker Strip -->
-  <div id="announcementTicker" class="bg-mahlobo-navy text-white text-[11px] sm:text-xs font-medium py-2 border-b border-slate-800">
+  <div id="announcementTicker" class="relative z-30 bg-mahlobo-navy text-white text-[11px] sm:text-xs font-medium py-2 border-b border-slate-800">
     <div class="ticker-wrap">
       <div id="announcementTrack" class="ticker-track">
         <span id="announcementText" class="px-8">
@@ -81,7 +107,7 @@
   </div>
 
   <!-- Header -->
-  <header class="sticky top-0 z-30 bg-white/80 backdrop-blur-xl border-b border-slate-200/60">
+  <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-xl border-b border-slate-200/60">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-18 sm:h-22 flex items-center justify-between gap-4 sm:gap-6 py-2">
       <a href="index.html" class="flex items-center gap-3 flex-1 min-w-0 pr-2">
         <img src="assets/logo.png" alt="KwaMahlobo Games" class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl object-contain bg-white shrink-0" />
@@ -106,20 +132,20 @@
     </div>
   </header>
 
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-6">
+  <main class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-6">
     <div>
-      <p class="text-xs font-semibold uppercase tracking-[0.14em] text-mahlobo-navy">Matchday Scores</p>
-      <h1 class="font-display text-3xl sm:text-4xl font-bold uppercase tracking-wide text-mahlobo-navy mt-1">Results</h1>
+      <p class="text-xs font-semibold uppercase tracking-[0.14em] text-mahlobo-gold">Matchday Scores</p>
+      <h1 class="font-display text-3xl sm:text-4xl font-bold uppercase tracking-wide text-white mt-1">Results</h1>
     </div>
 
     <div id="resultsList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 text-sm text-slate-600">
+      <div class="rounded-2xl border border-white/15 bg-white/5 backdrop-blur-md p-6 text-sm text-white/75">
         Completed scores will appear here once Supabase is wired up tomorrow.
       </div>
     </div>
   </main>
 
-  <footer class="bg-mahlobo-navy text-slate-300 border-t border-slate-800">
+  <footer class="relative z-10 bg-mahlobo-navy/90 text-slate-300 border-t border-white/10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 flex items-center gap-4">
       <img src="assets/logo.png" alt="KwaMahlobo Games" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl object-contain bg-white p-1 shrink-0" />
       <div class="text-xs space-y-1">

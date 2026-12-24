@@ -31,7 +31,7 @@
       overflow-x: hidden;
     }
 
-    /* Frosted glass unselected nav buttons */
+    /* Frosted glass pill nav buttons */
     .glass-nav-btn {
       background: rgba(255, 255, 255, 0.35);
       backdrop-filter: blur(20px) saturate(180%);
@@ -95,7 +95,7 @@
         );
     }
 
-    /* Alternating diagonal bands: White -> Navy -> White -> Navy with thin gold & red seam lines + cartoon football art (no stars) */
+    /* Alternating diagonal bands: White -> Navy -> White -> Navy with thin gold & red seam lines */
     .diag-band {
       position: relative;
       overflow: hidden;
@@ -103,16 +103,10 @@
     .diag-band--white {
       background-color: #FFFFFF;
       color: #14113D;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E%3Cg fill='none' stroke='%2314113D' stroke-opacity='0.07' stroke-width='2.5'%3E%3Ccircle cx='95' cy='105' r='44'/%3E%3Cpolygon points='95,78 115,93 107,118 83,118 75,93' fill='%2314113D' fill-opacity='0.05'/%3E%3Cpath d='M95 78V61M115 93l16-8M107 118l11 16M83 118l-11 16M75 93L59 85'/%3E%3Cpath d='M18 145 L58 122 M28 164 L66 142 M12 126 L44 108' stroke='%23C42426' stroke-opacity='0.18' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='330' cy='305' r='52'/%3E%3Cpolygon points='330,273 354,291 345,320 315,320 306,291' fill='%232E2268' fill-opacity='0.06'/%3E%3Cpath d='M330 273v-20M354 291l19-10M345 320l13 19M315 320l-13 19M306 291l-19-10'/%3E%3Cpath d='M92 315 l16-24 -6 16 14 2 -18 26 6-18z' fill='%23C42426' fill-opacity='0.15' stroke='none'/%3E%3Ccircle cx='210' cy='210' r='88' stroke-dasharray='8 8' stroke-opacity='0.08'/%3E%3C/g%3E%3C/svg%3E");
-      background-size: 420px 420px;
-      background-position: center top;
     }
     .diag-band--navy {
       background-color: #14113D;
       color: #FFFFFF;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-opacity='0.07' stroke-width='2.5'%3E%3Ccircle cx='95' cy='105' r='44'/%3E%3Cpolygon points='95,78 115,93 107,118 83,118 75,93' fill='%23FFFFFF' fill-opacity='0.05'/%3E%3Cpath d='M95 78V61M115 93l16-8M107 118l11 16M83 118l-11 16M75 93L59 85'/%3E%3Cpath d='M18 145 L58 122 M28 164 L66 142 M12 126 L44 108' stroke='%23C42426' stroke-opacity='0.24' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='330' cy='305' r='52'/%3E%3Cpolygon points='330,273 354,291 345,320 315,320 306,291' fill='%23FFFFFF' fill-opacity='0.05'/%3E%3Cpath d='M330 273v-20M354 291l19-10M345 320l13 19M315 320l-13 19M306 291l-19-10'/%3E%3Cpath d='M92 315 l16-24 -6 16 14 2 -18 26 6-18z' fill='%23C42426' fill-opacity='0.18' stroke='none'/%3E%3Ccircle cx='210' cy='210' r='88' stroke-dasharray='8 8' stroke-opacity='0.08'/%3E%3C/g%3E%3C/svg%3E");
-      background-size: 420px 420px;
-      background-position: center top;
     }
 
     /* Angled seam overlay where two sections meet */
@@ -130,6 +124,66 @@
     }
     .diag-seam-top--navy-to-white::before {
       background: linear-gradient(180deg, #14113D 0 58px, #F5A623 58px 67px, #C42426 67px 76px);
+    }
+
+    /* Upcoming Matches cards: matte navy/indigo poster with subtle pitch geometry & accent seam */
+    .match-card {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 88% 18%, rgba(245, 166, 35, 0.16), transparent 45%),
+        linear-gradient(165deg, #1B174D 0%, #14113D 58%, #0C0A26 100%);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .match-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(245, 166, 35, 0.55);
+    }
+    .match-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, #F5A623 0%, #C42426 100%);
+      z-index: 3;
+    }
+    .match-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(
+          -34deg,
+          rgba(255, 255, 255, 0.035) 0px,
+          rgba(255, 255, 255, 0.035) 1.5px,
+          transparent 1.5px,
+          transparent 16px
+        ),
+        radial-gradient(circle at 76% 64%, rgba(255, 255, 255, 0.05) 0 88px, transparent 89px),
+        radial-gradient(circle at 76% 64%, transparent 0 118px, rgba(245, 166, 35, 0.09) 118px 120px, transparent 120px);
+      pointer-events: none;
+    }
+
+    /* Full-width Players to Watch auto-slider */
+    .ptw-slider {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+    }
+    .ptw-track {
+      display: flex;
+      flex-direction: row;
+      width: 100%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .ptw-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      min-width: 100%;
+      position: relative;
     }
 
     /* Auto-sliding carousels that also allow manual swipe/scroll */
@@ -189,7 +243,7 @@
     </div>
   </div>
 
-  <!-- Header (Logo + KwaMahlobo Games, Frosted Glass Buttons) -->
+  <!-- Header (Logo + KwaMahlobo Games, Curved Glassy Nav Buttons) -->
   <header class="sticky top-0 z-30 bg-white/80 backdrop-blur-xl border-b border-slate-200/60">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-18 sm:h-22 flex items-center justify-between gap-4 sm:gap-6 py-2">
       <a href="index.html" class="flex items-center gap-3 flex-1 min-w-0 pr-2">
@@ -207,7 +261,7 @@
       </nav>
     </div>
 
-    <!-- Mobile Frosted Glass Nav -->
+    <!-- Mobile Frosted Glass Nav (Curved Pills) -->
     <div class="md:hidden flex items-center justify-center gap-2 py-2.5 border-t border-slate-200/60 text-sm font-medium px-2">
       <a href="index.html" class="glass-nav-btn active px-4 py-2 rounded-full">Home</a>
       <a href="fixtures.html" class="glass-nav-btn px-4 py-2 rounded-full">Fixtures</a>
@@ -220,7 +274,6 @@
   <section class="champs-banner relative w-full overflow-hidden min-h-[320px] sm:min-h-[460px] flex items-center border-b border-white/10 text-white">
     <div class="champs-pattern absolute inset-0 pointer-events-none"></div>
 
-    <!-- Subtle background crowd/action layer + ghosted crest watermark -->
     <img
       src="assets/about.jpeg"
       alt=""
@@ -230,7 +283,7 @@
     />
     <div
       aria-hidden="true"
-      class="hidden lg:flex items-center justify-center absolute -right-10 top-1/2 -translate-y-1/2 w-[390px] h-[390px] rounded-full border-[22px] border-white/[0.06] font-display text-[170px] leading-none text-white/[0.07] select-none pointer-events-none"
+      class="hidden lg:flex items-center justify-center absolute -right-10 top-1/2 -translate-y-1/2 w-[390px] h-[390px] border-[22px] border-white/[0.06] font-display text-[170px] leading-none text-white/[0.07] select-none pointer-events-none"
     >
       10
     </div>
@@ -247,9 +300,196 @@
     </div>
   </section>
 
+  <!-- UPCOMING MATCHES -->
+  <section class="bg-[#F4F6FA] text-mahlobo-navy py-12 sm:py-16 border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
+      <div class="flex items-end justify-between gap-4">
+        <div class="space-y-1">
+          <p class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] text-mahlobo-red">Matchday Schedule</p>
+          <h2 class="font-display text-3xl sm:text-5xl uppercase tracking-wide text-mahlobo-navy leading-none">
+            Upcoming Matches
+          </h2>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="upcomingPrev" type="button" aria-label="Previous matches" class="w-10 h-10 bg-mahlobo-navy text-white font-bold hover:bg-mahlobo-indigo transition">
+            &lt;
+          </button>
+          <button id="upcomingNext" type="button" aria-label="Next matches" class="w-10 h-10 bg-mahlobo-navy text-white font-bold hover:bg-mahlobo-indigo transition">
+            &gt;
+          </button>
+        </div>
+      </div>
+
+      <div id="upcomingTrack" class="auto-carousel items-stretch" data-auto-slide="false">
+        <article class="match-card shrink-0 w-64 sm:w-80 aspect-[4/5] p-5 sm:p-6 flex flex-col justify-between shadow-xl">
+          <div class="relative z-10 space-y-4">
+            <div class="flex items-center justify-between border-b border-white/15 pb-3">
+              <div class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-white/95 p-1 flex items-center justify-center shrink-0">
+                  <img src="assets/logo.png" alt="Mahlobo United" class="w-full h-full object-contain" onerror="this.style.display='none';" />
+                </div>
+                <span class="font-display text-base tracking-widest text-mahlobo-gold">VS</span>
+                <div class="w-10 h-10 bg-white/95 p-1 flex items-center justify-center shrink-0">
+                  <img src="assets/logo.png" alt="Meadowlands XI" class="w-full h-full object-contain" onerror="this.style.display='none';" />
+                </div>
+              </div>
+              <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-white/70">11:00</span>
+            </div>
+            <div class="space-y-0.5 text-[11px] uppercase tracking-wider text-white/75">
+              <p class="font-semibold text-mahlobo-gold">Zone 10 Seniors</p>
+              <p>Mahlobo Grounds</p>
+            </div>
+          </div>
+          <div class="relative z-10 pt-4 space-y-2 border-t border-white/15">
+            <p class="font-display text-5xl uppercase tracking-wide leading-none text-white">24 DEC</p>
+            <div class="text-xs font-bold uppercase tracking-wider leading-snug text-white/95">
+              <p>Mahlobo United</p>
+              <p class="text-white/75">Meadowlands XI</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="match-card shrink-0 w-64 sm:w-80 aspect-[4/5] p-5 sm:p-6 flex flex-col justify-between shadow-xl">
+          <div class="relative z-10 space-y-4">
+            <div class="flex items-center justify-between border-b border-white/15 pb-3">
+              <div class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-white/95 p-1 flex items-center justify-center shrink-0">
+                  <img src="assets/logo.png" alt="Sunrise FC" class="w-full h-full object-contain" onerror="this.style.display='none';" />
+                </div>
+                <span class="font-display text-base tracking-widest text-mahlobo-gold">VS</span>
+                <div class="w-10 h-10 bg-white/95 p-1 flex items-center justify-center shrink-0">
+                  <img src="assets/logo.png" alt="Zone 10 Rovers" class="w-full h-full object-contain" onerror="this.style.display='none';" />
+                </div>
+              </div>
+              <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-white/70">13:30</span>
+            </div>
+            <div class="space-y-0.5 text-[11px] uppercase tracking-wider text-white/75">
+              <p class="font-semibold text-mahlobo-gold">Group B Clash</p>
+              <p>Mahlobo Grounds</p>
+            </div>
+          </div>
+          <div class="relative z-10 pt-4 space-y-2 border-t border-white/15">
+            <p class="font-display text-5xl uppercase tracking-wide leading-none text-white">24 DEC</p>
+            <div class="text-xs font-bold uppercase tracking-wider leading-snug text-white/95">
+              <p>Sunrise FC</p>
+              <p class="text-white/75">Zone 10 Rovers</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="match-card shrink-0 w-64 sm:w-80 aspect-[4/5] p-5 sm:p-6 flex flex-col justify-between shadow-xl">
+          <div class="relative z-10 space-y-4">
+            <div class="flex items-center justify-between border-b border-white/15 pb-3">
+              <div class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-white/95 p-1 flex items-center justify-center shrink-0">
+                  <img src="assets/logo.png" alt="Kasi Stars" class="w-full h-full object-contain" onerror="this.style.display='none';" />
+                </div>
+                <span class="font-display text-base tracking-widest text-mahlobo-gold">VS</span>
+                <div class="w-10 h-10 bg-white/95 p-1 flex items-center justify-center shrink-0">
+                  <img src="assets/logo.png" alt="Soweto Athletic" class="w-full h-full object-contain" onerror="this.style.display='none';" />
+                </div>
+              </div>
+              <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-white/70">16:00</span>
+            </div>
+            <div class="space-y-0.5 text-[11px] uppercase tracking-wider text-white/75">
+              <p class="font-semibold text-mahlobo-gold">Evening Derby</p>
+              <p>Mahlobo Grounds</p>
+            </div>
+          </div>
+          <div class="relative z-10 pt-4 space-y-2 border-t border-white/15">
+            <p class="font-display text-5xl uppercase tracking-wide leading-none text-white">25 DEC</p>
+            <div class="text-xs font-bold uppercase tracking-wider leading-snug text-white/95">
+              <p>Kasi Stars</p>
+              <p class="text-white/75">Soweto Athletic</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="match-card shrink-0 w-64 sm:w-80 aspect-[4/5] p-5 sm:p-6 flex flex-col justify-between shadow-xl">
+          <div class="relative z-10 space-y-4">
+            <div class="flex items-center justify-between border-b border-white/15 pb-3">
+              <div class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-white/95 p-1 flex items-center justify-center shrink-0">
+                  <img src="assets/logo.png" alt="Orlando Aces" class="w-full h-full object-contain" onerror="this.style.display='none';" />
+                </div>
+                <span class="font-display text-base tracking-widest text-mahlobo-gold">VS</span>
+                <div class="w-10 h-10 bg-white/95 p-1 flex items-center justify-center shrink-0">
+                  <img src="assets/logo.png" alt="Diepkloof City" class="w-full h-full object-contain" onerror="this.style.display='none';" />
+                </div>
+              </div>
+              <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-white/70">15:00</span>
+            </div>
+            <div class="space-y-0.5 text-[11px] uppercase tracking-wider text-white/75">
+              <p class="font-semibold text-mahlobo-gold">Quarterfinal</p>
+              <p>Mahlobo Grounds</p>
+            </div>
+          </div>
+          <div class="relative z-10 pt-4 space-y-2 border-t border-white/15">
+            <p class="font-display text-5xl uppercase tracking-wide leading-none text-white">26 DEC</p>
+            <div class="text-xs font-bold uppercase tracking-wider leading-snug text-white/95">
+              <p>Orlando Aces</p>
+              <p class="text-white/75">Diepkloof City</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLAYERS TO WATCH (Full-Width Auto-Slider, Sharp Corners, Unblurred Full-Bleed) -->
+  <section class="ptw-slider bg-mahlobo-navy border-b-4 border-mahlobo-gold" aria-label="Players to watch">
+    <div class="absolute top-4 left-4 sm:top-6 sm:left-8 z-20 flex items-center gap-3">
+      <span class="bg-mahlobo-red text-white font-display text-sm sm:text-lg uppercase tracking-[0.1em] px-3 py-1">
+        Players To Watch
+      </span>
+    </div>
+
+    <button id="ptwPrev" type="button" aria-label="Previous player" class="hidden sm:flex items-center justify-center absolute left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 bg-mahlobo-navy/80 border border-white/25 text-white font-bold hover:bg-mahlobo-gold hover:text-mahlobo-navy transition">
+      &lt;
+    </button>
+    <button id="ptwNext" type="button" aria-label="Next player" class="hidden sm:flex items-center justify-center absolute right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 bg-mahlobo-navy/80 border border-white/25 text-white font-bold hover:bg-mahlobo-gold hover:text-mahlobo-navy transition">
+      &gt;
+    </button>
+
+    <div id="ptwTrack" class="ptw-track">
+      <!-- Slide 1 -->
+      <div class="ptw-slide h-[420px] sm:h-[520px] md:h-[600px] bg-[#0B0924] overflow-hidden">
+        <img src="assets/watch-1.jpeg" alt="Kutlwano &quot;Pogba&quot;" class="w-full h-full object-cover object-[50%_20%]" onerror="this.style.opacity='0';" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0B0924]/90 via-transparent to-transparent"></div>
+        <div class="absolute bottom-6 left-4 right-24 sm:bottom-10 sm:left-8 max-w-2xl text-white">
+          <h2 class="hero-text-shadow font-display text-4xl sm:text-6xl uppercase tracking-wide leading-none">Kutlwano "Pogba"</h2>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="ptw-slide h-[420px] sm:h-[520px] md:h-[600px] bg-[#0B0924] overflow-hidden">
+        <img src="assets/watch-2.jpeg" alt="Nkazimulo &quot;Fixer&quot;" class="w-full h-full object-cover object-[50%_20%]" onerror="this.style.opacity='0';" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0B0924]/90 via-transparent to-transparent"></div>
+        <div class="absolute bottom-6 left-4 right-24 sm:bottom-10 sm:left-8 max-w-2xl text-white">
+          <h2 class="hero-text-shadow font-display text-4xl sm:text-6xl uppercase tracking-wide leading-none">Nkazimulo "Fixer"</h2>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="ptw-slide h-[420px] sm:h-[520px] md:h-[600px] bg-[#0B0924] overflow-hidden">
+        <img src="assets/watch-3.jpeg" alt="Mbongezi &quot;Jaivane&quot;" class="w-full h-full object-cover object-[50%_20%]" onerror="this.style.opacity='0';" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0B0924]/90 via-transparent to-transparent"></div>
+        <div class="absolute bottom-6 left-4 right-24 sm:bottom-10 sm:left-8 max-w-2xl text-white">
+          <h2 class="hero-text-shadow font-display text-4xl sm:text-6xl uppercase tracking-wide leading-none">Mbongezi "Jaivane"</h2>
+        </div>
+      </div>
+    </div>
+
+    <div id="ptwDots" class="absolute bottom-6 right-4 sm:bottom-10 sm:right-8 z-20 flex items-center gap-2">
+      <button type="button" data-slide="0" aria-label="Slide 1" class="ptw-dot w-8 h-1.5 bg-mahlobo-gold transition-all"></button>
+      <button type="button" data-slide="1" aria-label="Slide 2" class="ptw-dot w-4 h-1.5 bg-white/40 hover:bg-white/80 transition-all"></button>
+      <button type="button" data-slide="2" aria-label="Slide 3" class="ptw-dot w-4 h-1.5 bg-white/40 hover:bg-white/80 transition-all"></button>
+    </div>
+  </section>
+
   <main class="flex-1 w-full">
 
-    <!-- 1. WHITE Diagonal Band (Right After Hero): Community Youth Carousel (Portrait 4:5 like Pro Players) -->
+    <!-- 1. WHITE Diagonal Band: Community Youth Carousel -->
     <section class="diag-band diag-band--white py-14 sm:py-20">
       <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 space-y-5">
         <div class="space-y-1 px-1">
@@ -257,28 +497,28 @@
           <p class="text-xs sm:text-sm text-slate-700">Every December, football gives our young players purpose, discipline, and a safe place to belong.</p>
         </div>
         <div class="auto-carousel py-1" data-auto-slide="true" data-speed="0.8">
-          <div class="shrink-0 w-64 sm:w-80 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl">
+          <div class="shrink-0 w-64 sm:w-80 aspect-[4/5] overflow-hidden shadow-xl">
             <img src="assets/youth-1.jpeg" alt="Youth football at KwaMahlobo" class="w-full h-full object-cover" onerror="this.style.display='none';" />
           </div>
-          <div class="shrink-0 w-64 sm:w-80 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl">
+          <div class="shrink-0 w-64 sm:w-80 aspect-[4/5] overflow-hidden shadow-xl">
             <img src="assets/youth-2.jpeg" alt="Young players training" class="w-full h-full object-cover" onerror="this.style.display='none';" />
           </div>
-          <div class="shrink-0 w-64 sm:w-80 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl">
+          <div class="shrink-0 w-64 sm:w-80 aspect-[4/5] overflow-hidden shadow-xl">
             <img src="assets/youth-3.jpeg" alt="Community cheering on youth" class="w-full h-full object-cover" onerror="this.style.display='none';" />
           </div>
-          <div class="shrink-0 w-64 sm:w-80 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl">
+          <div class="shrink-0 w-64 sm:w-80 aspect-[4/5] overflow-hidden shadow-xl">
             <img src="assets/youth-4.jpeg" alt="Matchday teamwork" class="w-full h-full object-cover" onerror="this.style.display='none';" />
           </div>
-          <div class="shrink-0 w-64 sm:w-80 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl">
+          <div class="shrink-0 w-64 sm:w-80 aspect-[4/5] overflow-hidden shadow-xl">
             <img src="assets/youth-5.jpeg" alt="Rising stars of Zone 10" class="w-full h-full object-cover" onerror="this.style.display='none';" />
           </div>
-          <div class="shrink-0 w-64 sm:w-80 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl">
+          <div class="shrink-0 w-64 sm:w-80 aspect-[4/5] overflow-hidden shadow-xl">
             <img src="assets/youth-6.jpeg" alt="Matchday crowd" class="w-full h-full object-cover" onerror="this.style.display='none';" />
           </div>
-          <div class="shrink-0 w-64 sm:w-80 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl">
+          <div class="shrink-0 w-64 sm:w-80 aspect-[4/5] overflow-hidden shadow-xl">
             <img src="assets/youth-7.jpeg" alt="Players on the pitch" class="w-full h-full object-cover" onerror="this.style.display='none';" />
           </div>
-          <div class="shrink-0 w-64 sm:w-80 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl">
+          <div class="shrink-0 w-64 sm:w-80 aspect-[4/5] overflow-hidden shadow-xl">
             <img src="assets/youth-8.jpeg" alt="KwaMahlobo festive vibes" class="w-full h-full object-cover" onerror="this.style.display='none';" />
           </div>
         </div>
@@ -297,7 +537,7 @@
             KwaMahlobo Games brings together top local squads, supporters, and families at Mahlobo Grounds in Zone 10. This live hub keeps everyone updated on kickoff times, live scores, and group tables so you never miss a match.
           </p>
         </div>
-        <div class="overflow-hidden rounded-2xl aspect-[16/10] sm:aspect-[4/3] shadow-xl">
+        <div class="overflow-hidden aspect-[16/10] sm:aspect-[4/3] shadow-xl">
           <img src="assets/about.jpeg" alt="KwaMahlobo Grounds atmosphere" class="w-full h-full object-cover" onerror="this.style.display='none';" />
         </div>
       </div>
@@ -306,7 +546,7 @@
     <!-- 3. WHITE Diagonal Band: History & Sponsors Story -->
     <section class="diag-band diag-band--white diag-seam-top diag-seam-top--navy-to-white pt-24 sm:pt-28 pb-16 sm:pb-20">
       <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10 items-center">
-        <div class="overflow-hidden rounded-2xl aspect-[16/10] sm:aspect-[4/3] shadow-xl order-2 md:order-1">
+        <div class="overflow-hidden aspect-[16/10] sm:aspect-[4/3] shadow-xl order-2 md:order-1">
           <img src="assets/history.jpeg" alt="KwaMahlobo Games history" class="w-full h-full object-cover" onerror="this.style.display='none';" />
         </div>
         <div class="space-y-3 sm:space-y-4 order-1 md:order-2">
@@ -324,7 +564,7 @@
       </div>
     </section>
 
-    <!-- 4. BLUE (NAVY) Diagonal Band: Pro Players Carousel (No Card Wrapper — Same Layout as Community Impact) -->
+    <!-- 4. BLUE (NAVY) Diagonal Band: Pro Players Carousel -->
     <section class="diag-band diag-band--navy diag-seam-top diag-seam-top--white-to-navy pt-24 sm:pt-28 pb-16 sm:pb-20">
       <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 space-y-5 text-white">
         <div class="space-y-1 px-1">
@@ -332,20 +572,23 @@
           <p class="text-xs sm:text-sm text-white/80">Talent forged on the dust of Zone 10 that went on to shine on professional stages.</p>
         </div>
         <div class="auto-carousel py-1" data-auto-slide="true" data-speed="0.6">
-          <div class="shrink-0 w-64 sm:w-80 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl">
+          <div class="shrink-0 w-64 sm:w-80 aspect-[4/5] overflow-hidden shadow-xl">
             <img src="assets/pro-1.jpeg" alt="Pro Player 1" class="w-full h-full object-cover" onerror="this.style.display='none';" />
           </div>
-          <div class="shrink-0 w-64 sm:w-80 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl">
+          <div class="shrink-0 w-64 sm:w-80 aspect-[4/5] overflow-hidden shadow-xl">
             <img src="assets/pro-2.jpeg" alt="Pro Player 2" class="w-full h-full object-cover" onerror="this.style.display='none';" />
           </div>
-          <div class="shrink-0 w-64 sm:w-80 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl">
+          <div class="shrink-0 w-64 sm:w-80 aspect-[4/5] overflow-hidden shadow-xl">
             <img src="assets/pro-3.jpeg" alt="Pro Player 3" class="w-full h-full object-cover" onerror="this.style.display='none';" />
           </div>
-          <div class="shrink-0 w-64 sm:w-80 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl">
+          <div class="shrink-0 w-64 sm:w-80 aspect-[4/5] overflow-hidden shadow-xl">
             <img src="assets/pro-4.jpeg" alt="Pro Player 4" class="w-full h-full object-cover" onerror="this.style.display='none';" />
           </div>
-          <div class="shrink-0 w-64 sm:w-80 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl">
+          <div class="shrink-0 w-64 sm:w-80 aspect-[4/5] overflow-hidden shadow-xl">
             <img src="assets/pro-5.jpeg" alt="Pro Player 5" class="w-full h-full object-cover" onerror="this.style.display='none';" />
+          </div>
+          <div class="shrink-0 w-64 sm:w-80 aspect-[4/5] overflow-hidden shadow-xl">
+            <img src="assets/pro-6.jpeg" alt="Pro Player 6" class="w-full h-full object-cover" onerror="this.style.display='none';" />
           </div>
         </div>
       </div>
@@ -422,6 +665,57 @@
   </footer>
 
   <script>
+    // Upcoming Matches < > controls
+    (function () {
+      const track = document.getElementById('upcomingTrack');
+      const prev = document.getElementById('upcomingPrev');
+      const next = document.getElementById('upcomingNext');
+      if (!track || !prev || !next) return;
+      const stepSize = () => (window.innerWidth < 640 ? 276 : 340);
+      prev.addEventListener('click', () => track.scrollBy({ left: -stepSize(), behavior: 'smooth' }));
+      next.addEventListener('click', () => track.scrollBy({ left: stepSize(), behavior: 'smooth' }));
+    })();
+
+    // Full-width Players to Watch auto-slider
+    (function () {
+      const track = document.getElementById('ptwTrack');
+      const dots = document.querySelectorAll('.ptw-dot');
+      const prev = document.getElementById('ptwPrev');
+      const next = document.getElementById('ptwNext');
+      if (!track || !dots.length) return;
+      let current = 0;
+      const total = dots.length;
+      let timer;
+
+      function goTo(index) {
+        current = (index + total) % total;
+        track.style.transform = `translate3d(-${current * 100}%, 0, 0)`;
+        dots.forEach((dot, i) => {
+          dot.classList.toggle('w-8', i === current);
+          dot.classList.toggle('bg-mahlobo-gold', i === current);
+          dot.classList.toggle('w-4', i !== current);
+          dot.classList.toggle('bg-white/40', i !== current);
+        });
+      }
+
+      function restartAuto() {
+        clearInterval(timer);
+        timer = setInterval(() => goTo(current + 1), 4500);
+      }
+
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          goTo(Number(dot.dataset.slide));
+          restartAuto();
+        });
+      });
+
+      if (prev) prev.addEventListener('click', () => { goTo(current - 1); restartAuto(); });
+      if (next) next.addEventListener('click', () => { goTo(current + 1); restartAuto(); });
+
+      restartAuto();
+    })();
+
     // Auto-slide carousels smoothly while still letting users swipe/scroll manually
     document.querySelectorAll('[data-auto-slide="true"]').forEach((carousel) => {
       const speed = parseFloat(carousel.dataset.speed) || 0.6;
