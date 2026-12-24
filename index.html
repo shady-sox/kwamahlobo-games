@@ -95,7 +95,7 @@
         );
     }
 
-    /* Alternating diagonal bands: White -> Navy -> White -> Navy with thin gold & red seam lines */
+    /* Alternating diagonal bands: White -> Navy -> White -> Navy with thin gold & red seam lines + cartoon football art (no stars) */
     .diag-band {
       position: relative;
       overflow: hidden;
@@ -103,10 +103,16 @@
     .diag-band--white {
       background-color: #FFFFFF;
       color: #14113D;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E%3Cg fill='none' stroke='%2314113D' stroke-opacity='0.07' stroke-width='2.5'%3E%3Ccircle cx='95' cy='105' r='44'/%3E%3Cpolygon points='95,78 115,93 107,118 83,118 75,93' fill='%2314113D' fill-opacity='0.05'/%3E%3Cpath d='M95 78V61M115 93l16-8M107 118l11 16M83 118l-11 16M75 93L59 85'/%3E%3Cpath d='M18 145 L58 122 M28 164 L66 142 M12 126 L44 108' stroke='%23C42426' stroke-opacity='0.18' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='330' cy='305' r='52'/%3E%3Cpolygon points='330,273 354,291 345,320 315,320 306,291' fill='%232E2268' fill-opacity='0.06'/%3E%3Cpath d='M330 273v-20M354 291l19-10M345 320l13 19M315 320l-13 19M306 291l-19-10'/%3E%3Cpath d='M92 315 l16-24 -6 16 14 2 -18 26 6-18z' fill='%23C42426' fill-opacity='0.15' stroke='none'/%3E%3Ccircle cx='210' cy='210' r='88' stroke-dasharray='8 8' stroke-opacity='0.08'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 420px 420px;
+      background-position: center top;
     }
     .diag-band--navy {
       background-color: #14113D;
       color: #FFFFFF;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-opacity='0.07' stroke-width='2.5'%3E%3Ccircle cx='95' cy='105' r='44'/%3E%3Cpolygon points='95,78 115,93 107,118 83,118 75,93' fill='%23FFFFFF' fill-opacity='0.05'/%3E%3Cpath d='M95 78V61M115 93l16-8M107 118l11 16M83 118l-11 16M75 93L59 85'/%3E%3Cpath d='M18 145 L58 122 M28 164 L66 142 M12 126 L44 108' stroke='%23C42426' stroke-opacity='0.24' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='330' cy='305' r='52'/%3E%3Cpolygon points='330,273 354,291 345,320 315,320 306,291' fill='%23FFFFFF' fill-opacity='0.05'/%3E%3Cpath d='M330 273v-20M354 291l19-10M345 320l13 19M315 320l-13 19M306 291l-19-10'/%3E%3Cpath d='M92 315 l16-24 -6 16 14 2 -18 26 6-18z' fill='%23C42426' fill-opacity='0.18' stroke='none'/%3E%3Ccircle cx='210' cy='210' r='88' stroke-dasharray='8 8' stroke-opacity='0.08'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 420px 420px;
+      background-position: center top;
     }
 
     /* Angled seam overlay where two sections meet */
@@ -126,19 +132,10 @@
       background: linear-gradient(180deg, #14113D 0 58px, #F5A623 58px 67px, #C42426 67px 76px);
     }
 
-    /* Dark stadium band for Pro carousel without heavy borders */
-    .pro-stadium-band {
-      background:
-        linear-gradient(135deg, #0D0B28 0%, #14113D 55%, #231A52 100%);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.14),
-        0 20px 45px rgba(0, 0, 0, 0.35);
-    }
-
     /* Auto-sliding carousels that also allow manual swipe/scroll */
     .auto-carousel {
       display: flex;
-      gap: 1.15rem;
+      gap: 1.25rem;
       overflow-x: auto;
       scroll-behavior: auto;
       -webkit-overflow-scrolling: touch;
@@ -252,7 +249,7 @@
 
   <main class="flex-1 w-full">
 
-    <!-- 1. WHITE Diagonal Band (Right After Hero): Community Youth Carousel -->
+    <!-- 1. WHITE Diagonal Band (Right After Hero): Community Youth Carousel (Portrait 4:5 like Pro Players) -->
     <section class="diag-band diag-band--white py-14 sm:py-20">
       <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 space-y-5">
         <div class="space-y-1 px-1">
@@ -260,28 +257,28 @@
           <p class="text-xs sm:text-sm text-slate-700">Every December, football gives our young players purpose, discipline, and a safe place to belong.</p>
         </div>
         <div class="auto-carousel py-1" data-auto-slide="true" data-speed="0.8">
-          <div class="shrink-0 w-64 sm:w-80 aspect-[16/10] rounded-2xl overflow-hidden shadow-md">
+          <div class="shrink-0 w-64 sm:w-80 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl">
             <img src="assets/youth-1.jpeg" alt="Youth football at KwaMahlobo" class="w-full h-full object-cover" onerror="this.style.display='none';" />
           </div>
-          <div class="shrink-0 w-64 sm:w-80 aspect-[16/10] rounded-2xl overflow-hidden shadow-md">
+          <div class="shrink-0 w-64 sm:w-80 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl">
             <img src="assets/youth-2.jpeg" alt="Young players training" class="w-full h-full object-cover" onerror="this.style.display='none';" />
           </div>
-          <div class="shrink-0 w-64 sm:w-80 aspect-[16/10] rounded-2xl overflow-hidden shadow-md">
+          <div class="shrink-0 w-64 sm:w-80 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl">
             <img src="assets/youth-3.jpeg" alt="Community cheering on youth" class="w-full h-full object-cover" onerror="this.style.display='none';" />
           </div>
-          <div class="shrink-0 w-64 sm:w-80 aspect-[16/10] rounded-2xl overflow-hidden shadow-md">
+          <div class="shrink-0 w-64 sm:w-80 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl">
             <img src="assets/youth-4.jpeg" alt="Matchday teamwork" class="w-full h-full object-cover" onerror="this.style.display='none';" />
           </div>
-          <div class="shrink-0 w-64 sm:w-80 aspect-[16/10] rounded-2xl overflow-hidden shadow-md">
+          <div class="shrink-0 w-64 sm:w-80 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl">
             <img src="assets/youth-5.jpeg" alt="Rising stars of Zone 10" class="w-full h-full object-cover" onerror="this.style.display='none';" />
           </div>
-          <div class="shrink-0 w-64 sm:w-80 aspect-[16/10] rounded-2xl overflow-hidden shadow-md">
+          <div class="shrink-0 w-64 sm:w-80 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl">
             <img src="assets/youth-6.jpeg" alt="Matchday crowd" class="w-full h-full object-cover" onerror="this.style.display='none';" />
           </div>
-          <div class="shrink-0 w-64 sm:w-80 aspect-[16/10] rounded-2xl overflow-hidden shadow-md">
+          <div class="shrink-0 w-64 sm:w-80 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl">
             <img src="assets/youth-7.jpeg" alt="Players on the pitch" class="w-full h-full object-cover" onerror="this.style.display='none';" />
           </div>
-          <div class="shrink-0 w-64 sm:w-80 aspect-[16/10] rounded-2xl overflow-hidden shadow-md">
+          <div class="shrink-0 w-64 sm:w-80 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl">
             <img src="assets/youth-8.jpeg" alt="KwaMahlobo festive vibes" class="w-full h-full object-cover" onerror="this.style.display='none';" />
           </div>
         </div>
@@ -327,27 +324,27 @@
       </div>
     </section>
 
-    <!-- 4. BLUE (NAVY) Diagonal Band: Pro Players Carousel -->
+    <!-- 4. BLUE (NAVY) Diagonal Band: Pro Players Carousel (No Card Wrapper — Same Layout as Community Impact) -->
     <section class="diag-band diag-band--navy diag-seam-top diag-seam-top--white-to-navy pt-24 sm:pt-28 pb-16 sm:pb-20">
-      <div class="relative z-10 pro-stadium-band max-w-6xl mx-auto space-y-5 rounded-3xl px-5 sm:px-9 py-8 sm:py-10 text-white">
-        <div class="space-y-1">
+      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 space-y-5 text-white">
+        <div class="space-y-1 px-1">
           <p class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] text-mahlobo-gold">From KwaMahlobo To Pro</p>
           <p class="text-xs sm:text-sm text-white/80">Talent forged on the dust of Zone 10 that went on to shine on professional stages.</p>
         </div>
         <div class="auto-carousel py-1" data-auto-slide="true" data-speed="0.6">
-          <div class="shrink-0 w-56 sm:w-64 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl">
+          <div class="shrink-0 w-64 sm:w-80 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl">
             <img src="assets/pro-1.jpeg" alt="Pro Player 1" class="w-full h-full object-cover" onerror="this.style.display='none';" />
           </div>
-          <div class="shrink-0 w-56 sm:w-64 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl">
+          <div class="shrink-0 w-64 sm:w-80 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl">
             <img src="assets/pro-2.jpeg" alt="Pro Player 2" class="w-full h-full object-cover" onerror="this.style.display='none';" />
           </div>
-          <div class="shrink-0 w-56 sm:w-64 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl">
+          <div class="shrink-0 w-64 sm:w-80 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl">
             <img src="assets/pro-3.jpeg" alt="Pro Player 3" class="w-full h-full object-cover" onerror="this.style.display='none';" />
           </div>
-          <div class="shrink-0 w-56 sm:w-64 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl">
+          <div class="shrink-0 w-64 sm:w-80 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl">
             <img src="assets/pro-4.jpeg" alt="Pro Player 4" class="w-full h-full object-cover" onerror="this.style.display='none';" />
           </div>
-          <div class="shrink-0 w-56 sm:w-64 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl">
+          <div class="shrink-0 w-64 sm:w-80 aspect-[4/5] rounded-2xl overflow-hidden shadow-xl">
             <img src="assets/pro-5.jpeg" alt="Pro Player 5" class="w-full h-full object-cover" onerror="this.style.display='none';" />
           </div>
         </div>
